@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSCE Master</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3f9;color:#111827}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+#loginPage{min-height:100vh;padding:20px;display:flex;align-items:center;justify-content:center}
+.login-box{width:100%;max-width:600px;background:#fff;padding:35px;border-radius:25px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.logo{text-align:center;color:#2563eb;font-size:52px;font-weight:900;line-height:1.05;margin-bottom:20px}
+.tagline{text-align:center;color:#64748b;font-size:22px;margin-bottom:30px}
+label{display:block;font-size:20px;font-weight:bold;margin:0 0 8px}
+input{width:100%;padding:17px;margin:0 0 20px;border:2px solid #d1d5db;border-radius:14px;font-size:18px;outline:none}
+input:focus{border-color:#2563eb}
+.login-btn,.blue-btn{width:100%;padding:17px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:20px;font-weight:bold}
+.error{color:#dc2626;font-weight:bold;min-height:24px;margin-bottom:10px}
+
+header{background:#2563eb;color:#fff;padding:18px}
+.header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.header-inner h1{margin:0;font-size:24px}
+.logout{background:#fff;color:#2563eb;border:0;padding:10px 15px;border-radius:9px;font-weight:bold}
+
+.container{width:92%;max-width:1100px;margin:25px auto 60px}
+.welcome{background:#fff;padding:28px;border-radius:20px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.08);margin-bottom:25px}
+.welcome h2{color:#2563eb;font-size:32px;margin:0 0 10px}
+.welcome p{font-size:18px}
+.back{width:48px;height:48px;border:0;border-radius:50%;background:#2563eb;color:#fff;font-size:28px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;padding:25px;border-radius:18px;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.08)}
+.card h3{font-size:22px;margin-top:0}
+.card button{width:100%;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:17px;font-weight:bold}
+
+.quiz-box{background:#fff;padding:25px;border-radius:18px;margin-bottom:18px;box-shadow:0 5px 18px rgba(0,0,0,.08)}
+.quiz-box h3{line-height:1.5}
+.option{display:block;width:100%;padding:14px;margin-top:10px;background:#f8fafc;border:2px solid #d1d5db;border-radius:10px;text-align:left}
+.option.selected{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;font-weight:bold}
+.submit{width:100%;padding:17px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-size:20px;font-weight:bold}
+.result{margin-top:20px;padding:25px;background:#fff;border-radius:18px;text-align:center}
+.score{font-size:50px;color:#2563eb;font-weight:bold}
+
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .logo{font-size:44px}
+ .login-box{padding:28px 22px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginPage">
+  <div class="login-box">
+    <div class="logo">SSCE<br>MASTER</div>
+    <div class="tagline">WAEC • NECO • GCE<br>Preparation</div>
+
+    <label for="name">Your Name</label>
+    <input id="name" type="text" placeholder="Enter your name" autocomplete="name">
+
+    <label for="email">Email Address</label>
+    <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
+
+    <div id="error" class="error"></div>
+
+    <button type="button" class="login-btn" id="loginButton">Login</button>
+  </div>
+</section>
+
+<section id="mainSite" class="hidden">
+  <header>
+    <div class="header-inner">
+      <h1>SSCE MASTER</h1>
+      <button type="button" class="logout" id="logoutButton">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="home">
+      <div class="welcome">
+        <h2 id="welcome"></h2>
+        <p>Prepare for WAEC, NECO and GCE with challenging questions.</p>
+      </div>
+
+      <h2>Select Your Subject Category</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>📘 Core Subjects</h3>
+          <p>Subjects taken by all candidates.</p>
+          <button type="button" data-area="Core">Select Core</button>
+        </div>
+        <div class="card">
+          <h3>🔬 Science</h3>
+          <p>Science and related subjects.</p>
+          <button type="button" data-area="Science">Select Science</button>
+        </div>
+        <div class="card">
+          <h3>🎨 Humanities</h3>
+          <p>Arts, languages and humanities.</p>
+          <button type="button" data-area="Humanities">Select Humanities</button>
+        </div>
+        <div class="card">
+          <h3>💼 Business</h3>
+          <p>Commercial and business subjects.</p>
+          <button type="button" data-area="Business">Select Business</button>
+        </div>
+        <div class="card">
+          <h3>🛠️ Trade & Technical</h3>
+          <p>Trade, technical and practical subjects.</p>
+          <button type="button" data-area="Trade & Technical">Select Trade</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="subjectsPage" class="hidden">
+      <button type="button" class="back" id="subjectsBack">←</button>
+      <div class="welcome">
+        <h2 id="areaTitle"></h2>
+        <p>Select a subject to begin.</p>
+      </div>
+      <div id="subjects" class="grid"></div>
+    </section>
+
+    <section id="quizPage" class="hidden">
+      <button type="button" class="back" id="quizBack">←</button>
+      <div class="welcome">
+        <h2 id="subjectTitle"></h2>
+        <p>10 questions • questions reshuffle each day</p>
+      </div>
+      <div id="questions"></div>
+      <button type="button" class="submit" id="submitQuiz">Submit Quiz</button>
+      <div id="result" class="result hidden"></div>
+    </section>
+
+  </main>
+</section>
+
+<script>
+"use strict";
+
+const subjects = {
+  Core:[
+    "English Language",
+    "General Mathematics"
+  ],
+
+  Science:[
+    "Biology",
+    "Chemistry",
+    "Physics",
+    "Agricultural Science",
+    "Further Mathematics",
+    "Geography",
+    "Physical Education",
+    "Health Education",
+    "Foods and Nutrition",
+    "Technical Drawing"
+  ],
+
+  Humanities:[
+    "Nigerian History",
+    "Government",
+    "Christian Religious Studies (CRS)",
+    "Islamic Studies (IRS)",
+    "Literature in English",
+    "French",
+    "Arabic",
+    "Visual Arts",
+    "Music",
+    "Home Management",
+    "Catering Craft"
+  ],
+
+  Business:[
+    "Financial Accounting",
+    "Commerce",
+    "Marketing",
+    "Economics"
+  ],
+
+  "Trade & Technical":[
+    "Computer Hardware and GSM Repairs",
+    "Fashion Design and Garment Making",
+    "Livestock Farming",
+    "Beauty and Cosmetology",
+    "Solar Photovoltaic Installation and Maintenance",
+    "Horticulture and Crop Production"
+  ]
+};
+
+const questions = {
+  "General Mathematics":[
+    {q:"If 2x + 5 = 17, find x.",a:["4","5","6","7"],c:"6"},
+    {q:"Solve x² − 5x + 6 = 0.",a:["1 and 6","2 and 3","3 and 5","−2 and −3"],c:"2 and 3"},
+    {q:"If log₁₀x = 3, find x.",a:["30","100","1000","10000"],c:"1000"},
+    {q:"A trader buys an article for ₦8,000 and sells it for ₦10,000. Find the percentage profit.",a:["20%","25%","30%","40%"],c:"25%"},
+    {q:"The first term of an AP is 5 and the common difference is 3. Find the 10th term.",a:["27","30","32","35"],c:"32"},
+    {q:"If sin θ = 3/5 and θ is acute, find cos θ.",a:["3/5","4/5","5/3","1/5"],c:"4/5"},
+    {q:"A bag contains 5 red balls and 3 blue balls. What is the probability of selecting a blue ball?",a:["3/5","3/8","5/8","1/3"],c:"3/8"},
+    {q:"Find the gradient of the line joining (2,3) and (6,11).",a:["1","2","3","4"],c:"2"},
+    {q:"If y = 3x² − 4x + 7, find dy/dx.",a:["3x − 4","6x − 4","6x + 4","3x² − 4"],c:"6x − 4"},
+    {q:"The roots of x² − 7x + 12 = 0 are:",a:["2 and 6","3 and 4","1 and 12","4 and 5"],c:"3 and 4"}
+  ],
+  "Physics":[
+    {q:"A car starts from rest and accelerates at 4 m/s² for 5 seconds. Find its final velocity.",a:["10 m/s","15 m/s","20 m/s","25 m/s"],c:"20 m/s"},
+    {q:"A body of mass 5 kg is acted upon by a force of 20 N. Calculate its acceleration.",a:["2 m/s²","4 m/s²","5 m/s²","10 m/s²"],c:"4 m/s²"},
+    {q:"A 12 V battery is connected to a 4 Ω resistor. Calculate the current.",a:["2 A","3 A","4 A","6 A"],c:"3 A"},
+    {q:"The area under a velocity-time graph represents:",a:["Acceleration","Distance travelled","Force","Momentum"],c:"Distance travelled"},
+    {q:"A stone is projected vertically upward at 20 m/s. Take g = 10 m/s². Find its maximum height.",a:["10 m","20 m","30 m","40 m"],c:"20 m"},
+    {q:"A transformer has 200 primary turns and 1000 secondary turns. If the primary voltage is 40 V, find the secondary voltage.",a:["8 V","80 V","200 V","400 V"],c:"200 V"},
+    {q:"Which of these is a scalar quantity?",a:["Velocity","Force","Acceleration","Speed"],c:"Speed"},
+    {q:"A wave has frequency 50 Hz and wavelength 4 m. Find its speed.",a:["12.5 m/s","54 m/s","100 m/s","200 m/s"],c:"200 m/s"},
+    {q:"Which instrument measures potential difference?",a:["Ammeter","Voltmeter","Galvanometer","Thermometer"],c:"Voltmeter"},
+    {q:"The energy possessed by a body because of its position is called:",a:["Kinetic energy","Potential energy","Electrical energy","Nuclear energy"],c:"Potential energy"}
+  ],
+  "Chemistry":[
+    {q:"What volume would 0.5 mole of a gas occupy at STP?",a:["5.6 dm³","11.2 dm³","22.4 dm³","44.8 dm³"],c:"11.2 dm³"},
+    {q:"Which compound contains an ionic bond?",a:["CH₄","H₂O","NaCl","CO₂"],c:"NaCl"},
+    {q:"What is the oxidation number of sulphur in H₂SO₄?",a:["+2","+4","+6","−2"],c:"+6"},
+    {q:"Which gas is evolved when dilute HCl reacts with calcium carbonate?",a:["Hydrogen","Oxygen","Carbon dioxide","Chlorine"],c:"Carbon dioxide"},
+    {q:"Which method is suitable for separating ethanol from water?",a:["Filtration","Decantation","Fractional distillation","Sublimation"],c:"Fractional distillation"},
+    {q:"A solution with pH 2 is:",a:["Strongly acidic","Weakly acidic","Neutral","Alkaline"],c:"Strongly acidic"},
+    {q:"Which of these is an alkene?",a:["C₂H₆","C₂H₄","C₂H₂","CH₄"],c:"C₂H₄"},
+    {q:"Find the relative molecular mass of H₂SO₄. H=1, S=32, O=16.",a:["96","98","100","102"],c:"98"},
+    {q:"Which factor increases the rate of a chemical reaction?",a:["Lower temperature","Lower concentration","Increasing temperature","Removing reactants"],c:"Increasing temperature"},
+    {q:"During electrolysis, reduction occurs at the:",a:["Anode","Cathode","Electrolyte","Salt bridge"],c:"Cathode"}
+  ],
+  "Biology":[
+    {q:"A heterozygous tall plant is crossed with a dwarf plant. What proportion of offspring is expected to be dwarf?",a:["0%","25%","50%","75%"],c:"50%"},
+    {q:"Which organelle is responsible for aerobic respiration?",a:["Ribosome","Mitochondrion","Chloroplast","Vacuole"],c:"Mitochondrion"},
+    {q:"The functional unit of the kidney is the:",a:["Neuron","Nephron","Alveolus","Villus"],c:"Nephron"},
+    {q:"Which hormone regulates blood glucose concentration?",a:["Adrenaline","Insulin","Thyroxine","Oestrogen"],c:"Insulin"},
+    {q:"The movement of water molecules through a selectively permeable membrane is called:",a:["Diffusion","Osmosis","Active transport","Transpiration"],c:"Osmosis"},
+    {q:"Which blood group is the universal donor in the ABO system?",a:["A","B","AB","O"],c:"O"},
+    {q:"Which part of the brain controls balance and muscular coordination?",a:["Cerebrum","Cerebellum","Medulla","Hypothalamus"],c:"Cerebellum"},
+    {q:"A change in genetic material is called:",a:["Variation","Mutation","Selection","Adaptation"],c:"Mutation"},
+    {q:"Which process removes excess water vapour from plant leaves?",a:["Respiration","Transpiration","Photosynthesis","Germination"],c:"Transpiration"},
+    {q:"Organisms that manufacture their own food are called:",a:["Consumers","Decomposers","Producers","Parasites"],c:"Producers"}
+  ],
+  "English Language":[
+    {q:"If I had known, I ___ earlier.",a:["will come","would come","would have come","have come"],c:"would have come"},
+    {q:"Choose the word nearest in meaning to 'meticulous'.",a:["Careless","Thorough","Quick","Confused"],c:"Thorough"},
+    {q:"Choose the word opposite in meaning to 'obsolete'.",a:["Ancient","Modern","Useless","Old"],c:"Modern"},
+    {q:"Neither the teacher nor the students ___ aware of the change.",a:["was","were","is","has"],c:"were"},
+    {q:"'The wind whispered through the trees.' This is an example of:",a:["Simile","Personification","Irony","Hyperbole"],c:"Personification"},
+    {q:"Choose the correctly spelt word.",a:["Accomodation","Accommodation","Acommodation","Accommmodation"],c:"Accommodation"},
+    {q:"The expression 'to bite the bullet' means to:",a:["Eat quickly","Face a difficult situation bravely","Run away","Become angry"],c:"Face a difficult situation bravely"},
+    {q:"Hardly had he arrived ___ the rain started.",a:["than","when","then","while"],c:"when"},
+    {q:"A person who cannot read or write is:",a:["Illegible","Illiterate","Ineligible","Illegal"],c:"Illiterate"},
+    {q:"Choose the correct indirect speech: 'I am tired,' she said.",a:["She said that I am tired.","She said that she was tired.","She says she was tired.","She said she is tired."],c:"She said that she was tired."}
+  ]
+};
+
+let currentArea="";
+let currentSubject="";
+let currentQuestions=[];
+let answers={};
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(text){
+  return String(text).replace(/[&<>"']/g,m=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[m]));
+}
+
+function showOnly(id){
+  ["home","subjectsPage","quizPage"].forEach(x=>$(x).classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function login(){
+  const name=$("name").value.trim();
+  const email=$("email").value.trim();
+  $("error").textContent="";
+
+  if(!name){
+    $("error").textContent="Please enter your name.";
+    return;
+  }
+  if(!email){
+    $("error").textContent="Please enter your email.";
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    $("error").textContent="Please enter a valid email address.";
+    return;
+  }
+
+  $("loginPage").classList.add("hidden");
+  $("mainSite").classList.remove("hidden");
+  $("welcome").textContent="Welcome, "+name+" 👋";
+  showOnly("home");
+}
+
+function logout(){
+  $("mainSite").classList.add("hidden");
+  $("loginPage").classList.remove("hidden");
+  $("name").value="";
+  $("email").value="";
+  $("error").textContent="";
+}
+
+function chooseArea(area){
+  currentArea=area;
+  $("areaTitle").textContent=area+" Subjects";
+  const box=$("subjects");
+  box.innerHTML="";
+
+  subjects[area].forEach(subject=>{
+    const card=document.createElement("div");
+    card.className="card";
+    const h=document.createElement("h3");
+    h.textContent=subject;
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent=questions[subject] ? "Enter Quiz" : "Questions Coming Soon";
+    b.onclick=()=>startQuiz(subject);
+    card.append(h,b);
+    box.appendChild(card);
+  });
+
+  showOnly("subjectsPage");
+}
+
+function seededShuffle(arr,seedText){
+  const a=arr.slice();
+  let seed=0;
+  for(let i=0;i<seedText.length;i++) seed=(seed*31+seedText.charCodeAt(i))|0;
+  for(let i=a.length-1;i>0;i--){
+    seed=Math.abs((seed*9301+49297)%233280);
+    const j=Math.floor(seed/233280*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function startQuiz(subject){
+  if(!questions[subject]){
+    alert("Questions for "+subject+" have not been added yet.");
+    return;
+  }
+
+  currentSubject=subject;
+  answers={};
+  const today=new Date().toISOString().slice(0,10);
+
+  currentQuestions=seededShuffle(
+    questions[subject],
+    subject+"-"+today
+  );
+
+  $("subjectTitle").textContent=subject;
+  $("result").classList.add("hidden");
+  displayQuestions();
+  showOnly("quizPage");
+}
+
+function displayQuestions(){
+  const box=$("questions");
+  box.innerHTML="";
+
+  currentQuestions.forEach((item,index)=>{
+    const qbox=document.createElement("div");
+    qbox.className="quiz-box";
+
+    const h=document.createElement("h3");
+    h.textContent=(index+1)+". "+item.q;
+    qbox.appendChild(h);
+
+    const options=seededShuffle(
+      item.a,
+      currentSubject+"-"+index+"-"+new Date().toISOString().slice(0,10)
+    );
+
+    options.forEach(option=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="option";
+      b.textContent=option;
+
+      b.onclick=()=>{
+        qbox.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+        b.classList.add("selected");
+        answers[index]=option;
+      };
+
+      qbox.appendChild(b);
+    });
+
+    box.appendChild(qbox);
+  });
+}
+
+function finishQuiz(){
+  let score=0;
+  currentQuestions.forEach((q,i)=>{
+    if(answers[i]===q.c) score++;
+  });
+
+  let message=
+    score===10 ? "🔥 Perfect score! Outstanding!" :
+    score>=8 ? "Excellent work! 💪" :
+    score>=6 ? "Good work. Keep practising! 📚" :
+    "Keep studying and try again!";
+
+  $("result").innerHTML=
+    "<h2>Quiz Finished 🎉</h2>"+
+    '<div class="score">'+score+"/10</div>"+
+    "<p>"+message+"</p>"+
+    '<button type="button" class="blue-btn" id="resultBack">Back to Subjects</button>';
+
+  $("result").classList.remove("hidden");
+  $("resultBack").onclick=()=>showOnly("subjectsPage");
+  $("result").scrollIntoView({behavior:"smooth"});
+}
+
+$("loginButton").addEventListener("click",login);
+$("logoutButton").addEventListener("click",logout);
+$("subjectsBack").addEventListener("click",()=>showOnly("home"));
+$("quizBack").addEventListener("click",()=>showOnly("subjectsPage"));
+document.querySelectorAll("[data-area]").forEach(b=>{
+  b.addEventListener("click",()=>chooseArea(b.dataset.area));
+});
+
+$("email").addEventListener("keydown",e=>{
+  if(e.key==="Enter") login();
+});
+$("name").addEventListener("keydown",e=>{
+  if(e.key==="Enter") login();
+});
+</script>
+</body>
+</html>
